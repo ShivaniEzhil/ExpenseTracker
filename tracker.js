@@ -4,6 +4,9 @@ const categoryInput = document.getElementById('category');
 
 let editExpense = null;
 
+let expenses = JSON.parse(localStorage.getItem('expense')) || [];
+let editIndex = null;
+
 const addButton = document.getElementById('addExpense');
 addButton.addEventListener('click', (event) => {
     event.preventDefault();
@@ -14,17 +17,24 @@ addButton.addEventListener('click', (event) => {
     const category = categoryInput.value;
 
     if(editExpense) {
+        expenses[editIndex] = { cost, description, category };
+        localStorage.setItem('expense', JSON.stringify(expenses));
         editExpense.firstChild.textContent = `₹ ${cost} - ${description} - ${category}`;
         editExpense = null;
+        editIndex = null;
     }
     else{
         const li = document.createElement('li');
         li.textContent = `₹ ${cost} - ${description} - ${category}`;
+        expenses.push({ cost, description, category });
+        localStorage.setItem('expense', JSON.stringify(expenses));
 
         const deleteBtn = document.createElement('button');
         deleteBtn.textContent = 'Delete';
         deleteBtn.className = 'delete-btn';
         deleteBtn.addEventListener('click', () => {
+            expenses.splice(index, 1);
+            localStorage.setItem('expense', JSON.stringify(expenses));
             ul.removeChild(li);
         });
         li.appendChild(deleteBtn);
@@ -48,5 +58,5 @@ addButton.addEventListener('click', (event) => {
     amountInput.value = '';
     descriptionInput.value = '';
     categoryInput.value = '';
-    
+
 })
