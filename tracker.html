@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Tracker</title>
+        <link rel="stylesheet" href="style.css">
+    </head>
+    <body>
+        <div class="header">
+            <h1>Expense Tracker</h1>
+        </div>
+        <form>
+            <label for="expenseAmount">Choose Expense Amount:</label>
+            <input type="number" id="expenseAmount">
+            <br><br>
+
+            <label for="description">Choose Description:</label>
+            <input type="text" list="descriptionOptions" id="description">
+            <datalist id="descriptionOptions">
+                <option value="Groceries">
+                <option value="Utilities">
+                <option value="Transportation">
+                <option value="Entertainment">
+                <option value="Food">
+            </datalist>
+            <br><br>
+
+            <label for="category">Choose a Category:</label>
+            <select id="category">
+                <option value="personal">Personal</option>
+                <option value="family">Family</option>
+                <option value="work">Work</option>
+                <option value="other">Other</option>
+            </select>
+        </form>
+        <br><br>
+        <button id="addExpense">Add Expense</button>
+        <h2>Expenses</h2>
+        <ul id="expenseList"></ul>
+        <script src="tracker.js"></script>
+    </body>
+</html>
